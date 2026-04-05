@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  .hint {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.15);
+    font-family: 'Dancing Script', cursive;
+    font-size: 16px;
+    letter-spacing: 3px;
+    pointer-events: none;
+    transition: opacity 1s;
+    font-style: italic;
+  }
+  .hint.hidden { opacity: 0; }
+  .heart-wrap {
+    position: fixed;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: heartLife 4s ease-out forwards;
+  }
+  .heart-svg {
+    filter: drop-shadow(0 0 18px currentColor);
+  }
+  .heart-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -46%);
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    line-height: 1.15;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  @keyframes heartLife {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(-8deg); }
+    15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(3deg); }
+    30%  { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    70%  { opacity: 1; transform: translate(-50%, calc(-50% - 40px)) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, calc(-50% - 90px)) scale(0.85) rotate(5deg); }
+  }
+</style>
+</head>
+<body>
+<div class="hint" id="hint">tıkla</div>
+<script>
+  const COLORS = [
+    { fill: '#e74c3c', text: '#000' },
+    { fill: '#c0392b', text: '#fff' },
+    { fill: '#ff6b81', text: '#000' },
+    { fill: '#ff4757', text: '#fff' },
+    { fill: '#a93226', text: '#fff' },
+    { fill: '#ff8b94', text: '#000' },
+    { fill: '#d63031', text: '#fff' },
+  ];
+
+  const hint = document.getElementById('hint');
+
+  document.addEventListener('click', (e) => {
+    hint.classList.add('hidden');
+    spawnHeart(e.clientX, e.clientY);
+  });
+
+  function spawnHeart(x, y) {
+    const size = 90 + Math.random() * 60;
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+    const wrap = document.createElement('div');
+    wrap.className = 'heart-wrap';
+    wrap.style.left = x + 'px';
+    wrap.style.top = y + 'px';
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', size);
+    svg.setAttribute('height', size);
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.className = 'heart-svg';
+    svg.style.color = color.fill;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M50 85 C50 85 10 58 10 32 C10 18 22 8 35 8 C42 8 48 12 50 16 C52 12 58 8 65 8 C78 8 90 18 90 32 C90 58 50 85 50 85Z');
+    path.setAttribute('fill', color.fill);
+    svg.appendChild(path);
+    wrap.appendChild(svg);
+
+    const txt = document.createElement('div');
+    txt.className = 'heart-text';
+    txt.style.color = color.text;
+    txt.style.fontSize = Math.round(size * 0.15) + 'px';
+    txt.textContent = 'ASU';
+    wrap.appendChild(txt);
+
+    document.body.appendChild(wrap);
+    wrap.addEventListener('animationend', () => wrap.remove());
+  }
+</script>
+</body>
+</html>
